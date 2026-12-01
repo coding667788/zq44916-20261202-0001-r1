@@ -1,0 +1,43 @@
+{
+  "name": "case-c-two-parallel-fragments-jointly-unexplainable",
+  "description": "规定案例 C：两个并行小片段各自局部可行（见 case_c_fragment_a/b.json），合并后不可解释。时序为 WA call, RB call, WA reply, RB reply（片段A内部重叠），随后 WB call, RA call, WB reply, RA reply（片段B内部重叠）；HB 强制片段A整体先于片段B。片段A 的 WA 写 slot0=1 被强制排在片段B 的 RA 读之前，而 RA 记录返回 0（初值），任何串行次序都无法满足。最早不可解释的已返回前缀即全集 [WA,RB,WB,RA]，阻塞返回为 RA 的 0。",
+  "initial": [0, 0],
+  "pending_policy": "exclude",
+  "fragments": [["WA", "RB"], ["WB", "RA"]],
+  "operations": [
+    {
+      "id": "WA",
+      "kind": "SET",
+      "slot": 0,
+      "value": 1,
+      "call_at": {"tick": 1, "seq": 1},
+      "reply_at": {"tick": 3, "seq": 1},
+      "result": "ok"
+    },
+    {
+      "id": "RB",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 2, "seq": 1},
+      "reply_at": {"tick": 4, "seq": 1},
+      "result": 0
+    },
+    {
+      "id": "WB",
+      "kind": "SET",
+      "slot": 0,
+      "value": 2,
+      "call_at": {"tick": 5, "seq": 1},
+      "reply_at": {"tick": 7, "seq": 1},
+      "result": "ok"
+    },
+    {
+      "id": "RA",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 6, "seq": 1},
+      "reply_at": {"tick": 8, "seq": 1},
+      "result": 0
+    }
+  ]
+}

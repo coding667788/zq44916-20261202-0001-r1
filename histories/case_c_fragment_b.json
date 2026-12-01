@@ -1,0 +1,25 @@
+{
+  "name": "case-c-fragment-b-parallel-pair",
+  "description": "并行小片段 B（slot0）：WB 写 2 与 RA 读 0 在时间上重叠、无 happens-before 边。片段单独裁决时可按 [RA, WB] 解释：READ 先于自己配对的 SET 线性化，读到初值 0。",
+  "initial": [0, 0],
+  "pending_policy": "exclude",
+  "operations": [
+    {
+      "id": "WB",
+      "kind": "SET",
+      "slot": 0,
+      "value": 2,
+      "call_at": {"tick": 5, "seq": 1},
+      "reply_at": {"tick": 7, "seq": 1},
+      "result": "ok"
+    },
+    {
+      "id": "RA",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 6, "seq": 1},
+      "reply_at": {"tick": 8, "seq": 1},
+      "result": 0
+    }
+  ]
+}

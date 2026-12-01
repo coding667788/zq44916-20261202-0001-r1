@@ -1,0 +1,25 @@
+{
+  "name": "case-e-same-tick-seq-order",
+  "description": "同一 tick=10 上两个事件由 seq 定先后：A 的返回 (10,seq=1) 早于 B 的调用 (10,seq=2)，故 HB 强制 A 先于 B。初值 slot0=1 且 B 写 1，两种次序的返回都能匹配，因此区分性完全来自同刻度 seq 规定的实时先后。",
+  "initial": [1, 0],
+  "pending_policy": "exclude",
+  "operations": [
+    {
+      "id": "A",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 1, "seq": 1},
+      "reply_at": {"tick": 10, "seq": 1},
+      "result": 1
+    },
+    {
+      "id": "B",
+      "kind": "SET",
+      "slot": 0,
+      "value": 1,
+      "call_at": {"tick": 10, "seq": 2},
+      "reply_at": {"tick": 11, "seq": 1},
+      "result": "ok"
+    }
+  ]
+}

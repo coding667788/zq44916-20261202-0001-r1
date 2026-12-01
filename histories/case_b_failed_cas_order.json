@@ -1,0 +1,35 @@
+{
+  "name": "case-b-failed-cas-constrains-order",
+  "description": "R 读到初值 0 且其返回早于 C/W 调用，故 R 必须最先。C 是 CAS(0,0,7) 却记录失败：若 C 排在 SET W(写7) 之前，它会成功；失败的记录强制 W 先于 C，规范次序为 R -> W -> C。",
+  "initial": [0, 0],
+  "pending_policy": "exclude",
+  "operations": [
+    {
+      "id": "R",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 1, "seq": 1},
+      "reply_at": {"tick": 2, "seq": 1},
+      "result": 0
+    },
+    {
+      "id": "C",
+      "kind": "CAS",
+      "slot": 0,
+      "expect": 0,
+      "value": 7,
+      "call_at": {"tick": 3, "seq": 1},
+      "reply_at": {"tick": 6, "seq": 1},
+      "result": false
+    },
+    {
+      "id": "W",
+      "kind": "SET",
+      "slot": 0,
+      "value": 7,
+      "call_at": {"tick": 4, "seq": 1},
+      "reply_at": {"tick": 5, "seq": 1},
+      "result": "ok"
+    }
+  ]
+}

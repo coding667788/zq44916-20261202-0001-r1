@@ -1,0 +1,33 @@
+{
+  "name": "case-a-overlapping-reads-must-reverse",
+  "description": "两个重叠 READ：R1 先调用却读到 SET 后的 1，R2 后调用却读到 SET 前的 0。唯一可行串行次序必须把 R2 排在 W1 前、R1 排在 W1 后，即两个重叠 READ 相对调用顺序倒换。",
+  "initial": [0, 0],
+  "pending_policy": "exclude",
+  "operations": [
+    {
+      "id": "R1",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 1, "seq": 1},
+      "reply_at": {"tick": 6, "seq": 1},
+      "result": 1
+    },
+    {
+      "id": "W1",
+      "kind": "SET",
+      "slot": 0,
+      "value": 1,
+      "call_at": {"tick": 2, "seq": 1},
+      "reply_at": {"tick": 5, "seq": 1},
+      "result": "ok"
+    },
+    {
+      "id": "R2",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 3, "seq": 1},
+      "reply_at": {"tick": 4, "seq": 1},
+      "result": 0
+    }
+  ]
+}

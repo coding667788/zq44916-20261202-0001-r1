@@ -1,0 +1,62 @@
+{
+  "name": "demo-two-slots-mixed",
+  "description": "双槽混合演示：slot0 上 SET/READ/成功 CAS 链；slot1 上 SET/READ/失败 CAS。两槽互不影响，HB 链给出规范化次序。",
+  "initial": [0, 0],
+  "pending_policy": "exclude",
+  "operations": [
+    {
+      "id": "W0",
+      "kind": "SET",
+      "slot": 0,
+      "value": 10,
+      "call_at": {"tick": 1, "seq": 1},
+      "reply_at": {"tick": 4, "seq": 1},
+      "result": "ok"
+    },
+    {
+      "id": "R0",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 2, "seq": 1},
+      "reply_at": {"tick": 5, "seq": 1},
+      "result": 10
+    },
+    {
+      "id": "C0",
+      "kind": "CAS",
+      "slot": 0,
+      "expect": 10,
+      "value": 20,
+      "call_at": {"tick": 3, "seq": 1},
+      "reply_at": {"tick": 6, "seq": 1},
+      "result": true
+    },
+    {
+      "id": "W1",
+      "kind": "SET",
+      "slot": 1,
+      "value": 5,
+      "call_at": {"tick": 7, "seq": 1},
+      "reply_at": {"tick": 8, "seq": 1},
+      "result": "ok"
+    },
+    {
+      "id": "R1",
+      "kind": "READ",
+      "slot": 1,
+      "call_at": {"tick": 9, "seq": 1},
+      "reply_at": {"tick": 10, "seq": 1},
+      "result": 5
+    },
+    {
+      "id": "C1",
+      "kind": "CAS",
+      "slot": 1,
+      "expect": 0,
+      "value": 9,
+      "call_at": {"tick": 11, "seq": 1},
+      "reply_at": {"tick": 12, "seq": 1},
+      "result": false
+    }
+  ]
+}

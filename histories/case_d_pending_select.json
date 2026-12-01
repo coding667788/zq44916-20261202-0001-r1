@@ -1,0 +1,32 @@
+{
+  "name": "case-d-pending-call-selected",
+  "description": "R0 读到初值 0，R1 读到 5，但已返回操作中没有任何写 5 的操作——解释 R1 的 CAS P1 只有调用、没有返回（挂起）。默认 exclude 策略下已返回前缀 [R0,R1] 不可解释，阻塞返回 R1=5；显式 --pending select 时择一纳入 P1（CAS(0,5) 成功），得到见证 [R0,P1,R1] 并由独立解释器复验。",
+  "initial": [0, 0],
+  "pending_policy": "exclude",
+  "operations": [
+    {
+      "id": "R0",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 1, "seq": 1},
+      "reply_at": {"tick": 2, "seq": 1},
+      "result": 0
+    },
+    {
+      "id": "P1",
+      "kind": "CAS",
+      "slot": 0,
+      "expect": 0,
+      "value": 5,
+      "call_at": {"tick": 3, "seq": 1}
+    },
+    {
+      "id": "R1",
+      "kind": "READ",
+      "slot": 0,
+      "call_at": {"tick": 4, "seq": 1},
+      "reply_at": {"tick": 6, "seq": 1},
+      "result": 5
+    }
+  ]
+}
